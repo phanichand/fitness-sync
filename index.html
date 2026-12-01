@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness Sync</title>
+<meta name="description" content="Fitness Sync copies its owner's Google Health data into a private Google Sheet once a day.">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #1f2933; --muted: #52606d; --link: #0b5cad; --line: #d9e2ec; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14181d; --text: #e4e9ee; --muted: #a3b1bf; --link: #7db8f5; --line: #323c47; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+p, ul { margin: 0 0 1rem; }
+li { margin-bottom: .35rem; }
+a { color: var(--link); }
+.lead { color: var(--muted); font-size: 1.1rem; }
+footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fitness Sync</h1>
+  <p class="lead">Fitness Sync copies its owner's Google Health data into a Google Sheet once a day, so the owner can follow their own activity, sleep and resting heart rate.</p>
+
+  <h2>What it does</h2>
+  <p>Fitness Sync is a small personal script that runs on Google Apps Script. About once a day it reads the last seven days of data from the Google Health API and updates one Google Sheet with:</p>
+  <ul>
+    <li>daily step totals</li>
+    <li>daily resting heart rate</li>
+    <li>sleep: minutes asleep and awake, and when the main sleep started and ended</li>
+    <li>exercise sessions: date, start and end time, duration, type and recording device or source</li>
+  </ul>
+  <p>It only reads from Google Health. It cannot add, change or delete anything there.</p>
+
+  <h2>Who it is for</h2>
+  <p>Fitness Sync is a personal project used only by its owner. It is not a product, it has no sign-up, and it is not offered to other people. It has not been verified by Google, so Google shows a warning when its owner connects an account.</p>
+
+  <h2>Permissions it asks for</h2>
+  <ul>
+    <li><strong>Google Health (read-only):</strong> activity and fitness, health metrics and measurements, and sleep. These permissions cover more than Fitness Sync uses; the <a href="privacy.html">privacy policy</a> lists what it reads and keeps.</li>
+    <li><strong>The one spreadsheet it is attached to:</strong> to write the daily results.</li>
+    <li><strong>Connecting to an external service:</strong> to call the Google Health API and Google's sign-in service.</li>
+    <li><strong>Managing its own triggers and running when the owner is away:</strong> to run the daily sync.</li>
+    <li><strong>Sending email as the owner, and the owner's email address:</strong> to email the owner when a sync has errors.</li>
+  </ul>
+
+  <h2 id="terms">Terms</h2>
+  <p>Fitness Sync is provided as is, for its owner's personal use, with no warranty. It is not a medical device, and its data is not medical advice.</p>
+
+  <footer>
+    <p><a href="privacy.html">Privacy policy</a></p>
+  </footer>
+</main>
+</body>
+</html>
